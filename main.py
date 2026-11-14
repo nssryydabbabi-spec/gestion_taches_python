@@ -22,7 +22,7 @@ while True:
             for numero, titre in enumerate(taches,start=1):
                 print(numero, "-", titre)
     elif choix == "3":
-        mot_cle = input("mot_cle a rechercher :")
+        mot_cle = input("mot_cle a rechercher :") # test recherche
         trouve = False
         for numero, titre in enumerate(taches,start=1):
             if mot_cle.lower() in titre.lower():
