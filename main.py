@@ -9,6 +9,8 @@ while True:
     print("2 - Afficher les tâches")
     print("3 - Rechercher une tâche")
     print("4 - Modifier une tâche")
+    print("5 - Supprimer une tache")
+    print("6 - Marquer comme terminée")
     print("0 - Quitter")
 
     choix = input("Votre choix : ")
@@ -102,10 +104,36 @@ while True:
             except ValueError:
                 print("Erreur : veuillez saisir un numéro valide.")
 
+    #6 - Marquer comme terminee
+    elif choix == "6":
+        if len(taches) == 0:
+            print("Aucune tâche enregistrée.")
+    else:
+        print("\n=== MES TÂCHES ===")
+
+        for i in range(len(taches)):
+            print(i + 1, "-", taches[i]["titre"], "-", taches[i]["etat"])
+
+        try:
+            numero = int(input("Numéro de la tâche à terminer : "))
+
+            if numero < 1 or numero > len(taches):
+                print("Erreur : numéro de tâche inexistant.")
+
+            elif taches[numero - 1]["etat"] == "Terminée":
+                print("Cette tâche est déjà terminée.")
+
+            else:
+                taches[numero - 1]["etat"] = "Terminée"
+                print("La tâche est maintenant terminée !")
+
+        except ValueError:
+            print("Erreur : veuillez saisir un numéro valide.")            
+
     # 0 - Quitter
     elif choix == "0":
-        print("Au revoir !")
-        break
+     print("Au revoir !")
+    break
 
     # Choix invalide
     else:
