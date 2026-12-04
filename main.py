@@ -137,5 +137,5 @@ while True:
 
     # Choix invalide
     else:
+        print("Choix invalide. Veuillez reessayer.")
         print("Choix invalide. Veuillez réessayer.")
-=======
